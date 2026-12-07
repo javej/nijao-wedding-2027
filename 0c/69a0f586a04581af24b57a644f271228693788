@@ -1,0 +1,21 @@
+frontend/lib/rsvp-cutoff.ts
+  s_cafd1e3a6082cd::t_4f8fbfbdc6e87e 2-4,6-9,16,20
+frontend/lib/rsvp-cutoff.test.ts
+  s_cafd1e3a6082cd::t_4f8fbfbdc6e87e 12-15,18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0c69a0f586a04581af24b57a644f271228693788",
+  "prompts": {},
+  "sessions": {
+    "s_cafd1e3a6082cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "efe8f99a-3d68-4811-acd3-a8bcea88c550",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Jave Jao <Javej@pageuppeople.com>"
+    }
+  }
+}
