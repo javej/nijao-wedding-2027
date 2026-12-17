@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { User } from "lucide-react";
 import { fullName } from "../../lib/guestName";
+import { rsvpReadOnly } from "../../lib/rsvpAdmin";
 
 export default defineType({
   name: "guest",
@@ -20,7 +21,7 @@ export default defineType({
     },
     {
       name: "rsvp",
-      title: "RSVP (managed by site — do not edit)",
+      title: "RSVP (set by the site — administrators can correct it)",
       options: { collapsible: true, collapsed: true },
     },
   ],
@@ -213,9 +214,10 @@ export default defineType({
       title: "RSVP Status",
       type: "string",
       description:
-        "Current RSVP state. Written by the site when the guest submits. Treat absence as 'pending'.",
+        "Current RSVP state. Written by the site when the guest submits; absence means 'pending'. Administrators can correct it here, e.g. when a guest answers by text. A correction made here is not added to the Google Sheets audit log and sends no confirmation email.",
       fieldset: "rsvp",
-      readOnly: true,
+      // ADR-0009: administrators may override; everyone else sees it locked.
+      readOnly: rsvpReadOnly,
       options: {
         list: [
           { title: "Pending", value: "pending" },
@@ -231,7 +233,7 @@ export default defineType({
       title: "RSVP Updated At",
       type: "datetime",
       description:
-        "Timestamp of the guest's most recent RSVP submission.",
+        "When the RSVP last changed. Set by the site on a guest's submission, and stamped automatically when an administrator publishes a corrected RSVP.",
       fieldset: "rsvp",
       readOnly: true,
     }),
@@ -240,28 +242,35 @@ export default defineType({
       title: "Open Plus-One",
       type: "object",
       description:
-        "Captured plus-one details when this guest brought someone via the 'open' plus-one flow. First and last name are asked separately so the plus-one appears as their own line in the RSVP export.",
+        "Captured plus-one details when this guest brought someone via the 'open' plus-one flow. First and last name are asked separately so the plus-one appears as their own line in the RSVP export. Administrators can correct it; untick Attending to remove the plus-one.",
       fieldset: "rsvp",
-      readOnly: true,
+      // Read-only cascades to the fields inside, so it is set once here.
+      readOnly: rsvpReadOnly,
       hidden: ({ document }) => document?.plusOneType !== "open",
+      validation: (rule) =>
+        // First name only: plus-ones captured before the name was split into
+        // two fields may have no last name, and must stay publishable.
+        rule.custom((value: { attending?: boolean; firstName?: string } | undefined) => {
+          if (!value?.attending) return true;
+          return value.firstName?.trim()
+            ? true
+            : "Enter the plus-one's first name, or untick Attending.";
+        }),
       fields: [
         defineField({
           name: "attending",
           title: "Attending",
           type: "boolean",
-          readOnly: true,
         }),
         defineField({
           name: "firstName",
           title: "First Name",
           type: "string",
-          readOnly: true,
         }),
         defineField({
           name: "lastName",
           title: "Last Name",
           type: "string",
-          readOnly: true,
         }),
       ],
     }),

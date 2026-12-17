@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-05-17
 - **Supersedes:** the prior implicit decision captured in NFR-S7 ("Guest personal data stored only in Google Sheets")
+- **Amended by:** [ADR-0009](0009-admin-rsvp-override-in-studio.md) — administrators can now correct the RSVP fields in Studio; they are no longer written exclusively by the server action
 
 ## Context
 
