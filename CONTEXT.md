@@ -15,6 +15,7 @@ This file is the glossary for the wedding website project. Terms here are canoni
 - **RSVP** — The guest's current commitment state, stored on the Sanity `guest` document. Comprises `{attending, plusOneAttending, plusOneName}`. There is exactly one current RSVP per guest at any time.
 - **RSVP submission** — A single user action that produces a new RSVP. Each submission *fully replaces* the prior RSVP — there is no piecewise editing of individual fields. A guest who wants to change anything re-runs the full chat flow.
 - **RSVP audit log** — The append-only record of every RSVP submission, stored in Google Sheets. Sheets is *not* authoritative for "is this guest coming"; Sanity is. Sheets exists for chronological history and CSV export.
+- **RSVP override** — A change to a guest's RSVP made by hand in Sanity Studio by an administrator, e.g. when a guest answers by text after the deadline. It is not an **RSVP submission**: it is not appended to the **RSVP audit log**, sends no confirmation email, does not touch a linked partner, and ignores the RSVP cutoff. See ADR-0009.
 - **Answer** *(informal)* — Synonym for **RSVP** in conversation. Prefer "RSVP" in code and docs.
 
 ## Source of Truth

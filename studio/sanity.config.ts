@@ -8,6 +8,7 @@ import { resolve } from "./presentation/resolve";
 import { structure } from "./structure";
 import { guestLinkGenerator } from "./plugins/guest-link-generator";
 import { rsvpDashboard } from "./plugins/rsvp-dashboard";
+import { stampRsvpOnPublish } from "./lib/stampRsvpOnPublish";
 
 // Define the actions that should be available for singleton documents
 const singletonActions = new Set([
@@ -41,10 +42,18 @@ export default defineConfig({
   document: {
     // For singleton types, filter out actions that are not explicitly included
     // in the `singletonActions` list defined above
-    actions: (input, context) =>
-      singletonTypes.has(context.schemaType)
-        ? input.filter(({ action }) => action && singletonActions.has(action))
-        : input,
+    actions: (input, context) => {
+      if (singletonTypes.has(context.schemaType)) {
+        return input.filter(({ action }) => action && singletonActions.has(action));
+      }
+      // Guests: stamp `rsvpUpdatedAt` when a hand-corrected RSVP is published.
+      if (context.schemaType === "guest") {
+        return input.map((action) =>
+          action.action === "publish" ? stampRsvpOnPublish(action) : action,
+        );
+      }
+      return input;
+    },
   },
   plugins: [
     structureTool({ structure }),
