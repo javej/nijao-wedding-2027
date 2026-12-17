@@ -1,0 +1,35 @@
+docs/adr/0009-admin-rsvp-override-in-studio.md
+  s_4ab0f478f8234c::t_394d132bb602a1 1-48
+studio/lib/rsvpAdmin.ts
+  s_4ab0f478f8234c::t_82cf4a670a8615 1-20,23-29,34-49
+  s_4ab0f478f8234c::t_3aba02bd45a401 21-22,30-33
+studio/schemas/documents/guest.ts
+  s_4ab0f478f8234c::t_26bc29e82163c4 4,24,217,219-220,236,245,247-248,250-256
+  s_4ab0f478f8234c::t_fecf7ec4969946 257-258
+studio/lib/stampRsvpOnPublish.ts
+  s_4ab0f478f8234c::t_54a098e1deabf1 1-39
+studio/sanity.config.ts
+  s_4ab0f478f8234c::t_26bc29e82163c4 11,45-56
+studio/lib/rsvpAdmin.test.ts
+  s_4ab0f478f8234c::t_9d49bb3de5e196 1-117
+CONTEXT.md
+  s_4ab0f478f8234c::t_3395f1df3c5a08 18
+docs/adr/0001-sanity-as-rsvp-source-of-truth.md
+  s_4ab0f478f8234c::t_046cf14ac404a9 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "abb070dc0e710bf3f92fd32e3aeb72b89b43e477",
+  "prompts": {},
+  "sessions": {
+    "s_4ab0f478f8234c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15ff4829-8ad6-4ba1-98b4-b75db170556c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Jave Jao <Javej@pageuppeople.com>"
+    }
+  }
+}
